@@ -8,6 +8,12 @@ It is an installable web app (PWA) that keeps working with no signal and syncs w
 
 > **About this repository.** This is a sanitized public copy of an internal tool. All people, customers and companies are fictional, and live keys, database ids and data have been removed. The supplier map page is a placeholder. It is shared as a reference for event-sourced, offline-first design on Cloudflare. It is not affiliated with any company.
 
+## Demo
+
+[![Parts Desk demo: a requester and a handler on two devices](docs/demo-thumb.jpg)](docs/demo.mp4)
+
+A two-minute recording of the real app in two browsers: a request is raised, answered, ordered, sent and confirmed, including working with no signal. Click the image to play it. Sample data only; all names are fictional.
+
 ## Highlights
 
 - **Event sourcing.** Nothing is overwritten or deleted. Every step is an append-only log entry and a ticket's state is computed from the log, so every ticket has a full timeline and edits cannot corrupt it.
