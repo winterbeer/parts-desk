@@ -10,9 +10,9 @@ It is an installable web app (PWA) that keeps working with no signal and syncs w
 
 ## Demo
 
-[![Parts Desk demo: a requester and a handler on two devices](docs/demo-thumb.jpg)](docs/demo.mp4)
+[![Parts Desk demo: a requester and a handler on two devices](docs/demo-thumb.jpg)](https://drive.google.com/file/d/1irsTtvbsTz9cyqBLc-2x6eI8aadTmtrg/view?usp=sharing)
 
-A two-minute recording of the real app in two browsers: a request is raised, answered, ordered, sent and confirmed, including working with no signal. Click the image to play it. Sample data only; all names are fictional.
+A two-minute recording of the real app in two browsers: a request is raised, answered, ordered, sent and confirmed, including working with no signal. Click the image to watch it on Google Drive. Sample data only; all names are fictional.
 
 ## Highlights
 
