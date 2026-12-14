@@ -1,0 +1,9 @@
+.dev.vars
+node_modules
+.wrangler
+
+accounts.sql
+*.sql
+backups/
+!schema.sql
+!migrations/*.sql

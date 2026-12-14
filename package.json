@@ -1,0 +1,14 @@
+{
+  "name": "parts-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/core.test.mjs && node test/benky.test.mjs && node test/simple.test.mjs && node test/orders.test.mjs && node test/requests.test.mjs && node test/closeremark.test.mjs && node test/spares-team.test.mjs && node test/remove.test.mjs && node test/currency.test.mjs && node test/search.test.mjs && node test/inquiry.test.mjs && node test/offers.test.mjs && node test/board.test.mjs && node test/status.test.mjs && node test/handover.test.mjs && node test/decline.test.mjs && node test/delhi-team.test.mjs && node test/order-remove.test.mjs && node test/edit.test.mjs && node test/urgent.test.mjs && node test/close.test.mjs && node test/received.test.mjs && node test/imgreq.test.mjs && node test/hub.test.mjs && node test/regions.test.mjs && node test/orders-hub.test.mjs && node test/imgroute.test.mjs && node test/delete.test.mjs && node test/plain-blr.test.mjs && node test/close-any.test.mjs && node test/reply.test.mjs && node test/priceremove.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

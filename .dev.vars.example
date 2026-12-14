@@ -1,0 +1,4 @@
+# Local settings (copy to .dev.vars). Accounts now live in the database, so there is no USERS setting any more.
+# The only secret is the push-alert signing key. You only need it to test phone alerts on your own computer;
+# leave it out and everything else works (alerts while the app is closed will simply not be sent).
+# VAPID_PRIVATE='{"kty":"EC","crv":"P-256","x":"...","y":"...","d":"..."}'

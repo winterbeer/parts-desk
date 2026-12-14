@@ -1,0 +1,22 @@
+// A branch declining Delhi's price ends the request.
+import assert from "node:assert/strict";
+import { fill } from "./fill.mjs";
+import { emptyState, apply, validate, fold } from "../public/core.js";
+import * as O from "../public/orders.js";
+O.setSpares("Arjun");
+let n = 0; const t0 = Date.UTC(2026, 10, 19, 5, 0, 0);
+const cmd = (...a) => fill(cmd0(...a)); const cmd0 = (by, role, type, p, min = 0, branch) => { n++; const at = t0 + min * 60000; return { id: "c" + n, type, p, by, role, at, sat: at, branch: role === "service" ? (branch || "delhi") : null }; };
+const s = emptyState(), cs = [];
+const ok = (c) => { assert.equal(apply(s, c, true), "", c.type); cs.push(c); };
+const no = (c, re) => assert.match(validate(s, c, true), re, c.type);
+ok(cmd("bangalore", "service", "ord.create", { oid: "req_aaaaaa", kind: "po", poNo: "B1", customer: { name: "Bharat" }, lines: [{ lid: "ln_aaaaaa", number: "X-1", name: "Belt", qty: 2, stock: 0, machine: "" }] }, 0, "bangalore"));
+ok(cmd("delhi", "service", "ord.answer", { oid: "req_aaaaaa", cur: "INR", lines: [{ lid: "ln_aaaaaa", avail: 2, later: 0, price: 500 }] }, 1));
+ok(cmd("bangalore", "service", "ord.decline", { oid: "req_aaaaaa", reason: "too dear" }, 2, "bangalore"));
+const R = s.orders.req_aaaaaa;
+assert.deepEqual([O.orderStage(R).kind, O.orderStage(R).label], ["cancelled", "Declined by the branch: closed"]);
+assert.equal(O.needsMe(R, { role: "service", branch: "delhi" }, s), false, "nothing left for Delhi to do");
+no(cmd("delhi", "service", "ord.answer", { oid: "req_aaaaaa", cur: "INR", lines: [{ lid: "ln_aaaaaa", avail: 2, later: 0, price: 400 }] }, 3), /closed/);
+no(cmd("bangalore", "service", "ord.accept", { oid: "req_aaaaaa" }, 3, "bangalore"), /closed/);
+no(cmd("delhi", "service", "ord.supply", { oid: "req_aaaaaa", lid: "ln_aaaaaa", qty: 1, src: "stock" }, 3), /not accepted/);
+assert.equal(fold(cs).bad.length, 0);
+console.log("DECLINE PASSED");
