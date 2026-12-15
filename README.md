@@ -99,4 +99,4 @@ Everything is in [DOCUMENTATION.md](DOCUMENTATION.md): how a claim flows, the sc
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Before publishing, set the copyright holder in that file to the right name.
+MIT. See [LICENSE](LICENSE).
